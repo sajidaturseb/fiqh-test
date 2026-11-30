@@ -90,8 +90,10 @@ Object.assign(subjectTitlesTt,{teachAlifba:'Коръән әлифбасын ук
 function subjectHeading(subject){return lang==='ru'?subjectTitlesRu[subject.key]:subjectTitlesTt[subject.key]||'Тестлар: '+subject.tt}
 function renderSubjects(){
   const list=$('subjectList');list.replaceChildren();
-  const available=subjectCatalog.filter(item=>subjectAccess.has(item.key));
-  const lessonsBySubject=new Map(available.map(subject=>[subject.key,readyLessons.filter(meta=>meta.subject===subject.key)]));
+  const assigned=subjectCatalog.filter(item=>subjectAccess.has(item.key));
+  const lessonsBySubject=new Map(assigned.map(subject=>[subject.key,readyLessons.filter(meta=>meta.subject===subject.key)]));
+  const showPreparing=cabinet==='teacher'||cabinet==='ostazlar';
+  const available=assigned.filter(subject=>showPreparing||lessonsBySubject.get(subject.key).length>0);
   available.sort((a,b)=>Number(lessonsBySubject.get(b.key).length>0)-Number(lessonsBySubject.get(a.key).length>0));
   for(const subject of available){
     const lessons=lessonsBySubject.get(subject.key),count=lessons.length;
@@ -133,11 +135,12 @@ function renderSubjectDetail(){
     const hint=document.createElement('p');hint.className='muted';hint.textContent=tatarOnly?`${meta.questionCount} вопросов на татарском. Русский перевод готовится.`:lang==='ru'?meta.questionCount+' вопросов. Тест можно пройти ещё раз.':meta.questionCount+' сорау. Тестны кабат үтәргә мөмкин.';
     copy.append(kicker,title,hint);
     const button=document.createElement('button');button.className='lesson-arrow';button.type='button';button.textContent='›';button.setAttribute('aria-label',(tatarOnly?'Открыть на татарском: ':t().openTest+': ')+title.textContent);button.onclick=()=>{if(tatarOnly){lang='tt';renderLanguage()}openLesson(meta.id,button)};
+    row.style.cursor='pointer';row.onclick=event=>{if(event.target!==button)button.click()};
     row.append(number,copy,button);list.append(row);
   }
 }
 function cabinetLabel(){if(cabinet==='teacher')return lang==='ru'?'Кабинет преподавателя':'Остаз кабинеты';const course=cabinet.match(/^course([1-4])$/);if(course)return lang==='ru'?`Кабинет ${course[1]} курса`:`${course[1]} нче курс кабинеты`;const names={quran_school:['Школа чтения Корана','Коръән уку мәктәбе'],magrifat:['Магрифат','Мәгърифәт'],dawat:['Дагват','Дәгъват'],ostazlar:['Остазы','Остазлар']};return names[cabinet]?.[lang==='ru'?0:1]||cabinet}
-function updateCabinetHeading(){const label=cabinetLabel();$('subjectTitle').textContent=label;$('selectedGroup').textContent=label;$('lessonGroup').textContent=label;$('testGroup').textContent=label;$('subjectLead').textContent=cabinet==='teacher'?(lang==='ru'?'Выберите предмет. Все предметы открыты; готовые тесты отмечены отдельно.':'Фәнне сайлагыз. Барлык фәннәр ачык; әзер тестлар аерым күрсәтелгән.'):(lang==='ru'?'Выберите предмет своей программы. Готовые тесты отмечены отдельно.':'Программадагы фәнне сайлагыз. Әзер тестлар аерым күрсәтелгән.')}
+function updateCabinetHeading(){const label=cabinetLabel();$('subjectTitle').textContent=label;$('selectedGroup').textContent=label;$('lessonGroup').textContent=label;$('testGroup').textContent=label;$('subjectLead').textContent=cabinet==='teacher'||cabinet==='ostazlar'?(lang==='ru'?'Выберите предмет. Готовые тесты отмечены зелёной стрелкой.':'Фәнне сайлагыз. Әзер тестлар яшел ук белән күрсәтелгән.'):(lang==='ru'?'Здесь показаны предметы с готовыми тестами. Выберите предмет и урок.':'Монда әзер тестлары булган фәннәр күрсәтелә. Фәнне һәм дәресне сайлагыз.')}
 function selectSubject(key){selectedSubject=key;renderSubjectDetail();show('lessonPanel')}
 async function openLesson(id,button){button.disabled=true;$('subjectNotice').hidden=false;$('subjectNotice').textContent=lang==='ru'?'Открываем урок…':'Дәрес ачыла…';try{const data=await api('questions',{group,subject:selectedSubject,lessonId:id,lang});lesson=data.lesson;renderPrevious(data.previous);$('testTitle').textContent=lesson.title[lang]||lesson.title.tt;$('subjectNotice').hidden=true;startTest()}catch(e){$('subjectNotice').textContent=e.message}finally{button.disabled=false}}
 async function enterCabinet(data){groups=data.groups||[];group=data.primaryGroup||groups[0];cabinet=data.cabinet||'teacher';subjectAccess=new Set(data.subjects||[]);readyLessons=data.readyLessons||[];selectedSubject='';lesson=null;if(!group||!subjectAccess.size)throw new Error(t().loadError);updateCabinetHeading();renderSubjects();show('subjectPanel')}
