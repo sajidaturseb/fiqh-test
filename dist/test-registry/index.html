@@ -154,5 +154,34 @@ $('startButton').onclick=()=>show('entryPanel');$('backLanding').onclick=()=>sho
 $('testForm').onsubmit=async event=>{event.preventDefault();const answers=lesson.questions.map(q=>document.querySelector(`input[name="q${q.number}"]:checked`)?.value);if(answers.some(x=>!x)){$('testError').classList.remove('save-error');$('testError').textContent=t().missing;return}const button=$('submitTest');button.disabled=true;button.textContent=t().saving;$('testError').textContent='';$('testError').classList.remove('save-error');try{const result=await api('submit',{group,subject:selectedSubject,lessonId:lesson.id,answers,attemptId,durationSeconds:Math.round((Date.now()-startedAt)/1000)});saveFailed=false;lastResult=result;$('score').textContent=t().resultScore(result.score,result.total);$('testForm').hidden=true;$('resultBox').hidden=false;renderPrevious(result.previous);$('resultBox').scrollIntoView({behavior:'smooth'})}catch(e){saveFailed=true;$('testError').classList.add('save-error');$('testError').textContent=t().sendFailed;$('testError').scrollIntoView({behavior:'smooth',block:'center'})}finally{button.disabled=false;button.textContent=saveFailed?t().retrySend:t().submitTest}};
 $('ru').onclick=()=>{lang='ru';renderLanguage()};$('tt').onclick=()=>{lang='tt';renderLanguage()};renderLanguage();show('landingPanel');
 </script>
+<style>
+.answer-review{margin-top:24px;text-align:left}.answer-review h3{font:700 1.6rem Georgia,serif;color:#0d4d4c;margin:0 0 8px}.review-card{border:1px solid #d8e6dc;border-radius:14px;background:#fff;padding:17px;margin:14px 0}.review-card h4{font-size:1.08rem;line-height:1.4;margin:8px 0 13px}.review-status{display:inline-block;border-radius:999px;padding:4px 10px;font-weight:800}.review-status.right,.review-option.right{background:#e2f6e8;color:#145436}.review-status.wrong,.review-option.wrong{background:#ffebeb;color:#982f3a}.review-option{display:flex;gap:10px;border:1px solid #d6e3d9;border-radius:10px;padding:10px 12px;margin:8px 0}.review-option b{min-width:1.3em}.review-option span{flex:1}.review-option em{font-style:normal;font-weight:800;font-size:.88rem}@media(max-width:550px){.review-card{padding:13px}.review-option{flex-wrap:wrap}.review-option em{width:100%}}
+</style>
+<script>
+(()=>{
+  const box=document.createElement('section');box.className='answer-review';box.hidden=true;$('resultBox').after(box);
+  const labels={ru:{title:'Разбор ответов',hint:'Правильный ответ — зелёным, ошибочно выбранный — красным.',right:'Верно',wrong:'Неверно',correct:'Правильный ответ',selected:'Ваш ответ'},tt:{title:'Җавапларны тикшерү',hint:'Дөрес җавап яшел, ялгыш сайланган җавап кызыл белән күрсәтелә.',right:'Дөрес',wrong:'Дөрес түгел',correct:'Дөрес җавап',selected:'Сезнең җавап'}};
+  function draw(review){
+    box.replaceChildren();box.hidden=true;
+    if(!lesson||!Array.isArray(review)||review.length!==lesson.questions.length)return;
+    const l=labels[lang],heading=document.createElement('h3'),hint=document.createElement('p');heading.textContent=l.title;hint.className='muted';hint.textContent=l.hint;box.append(heading,hint);
+    for(const q of lesson.questions){
+      const mark=review.find(item=>item.number===q.number);
+      if(!mark||!q.options.some(o=>o.key===mark.correct)||!q.options.some(o=>o.key===mark.selected)){box.replaceChildren();return}
+      const card=document.createElement('article'),status=document.createElement('span'),title=document.createElement('h4');card.className='review-card';status.className='review-status '+(mark.correct===mark.selected?'right':'wrong');status.textContent=mark.correct===mark.selected?l.right:l.wrong;title.textContent=q.number+'. '+(q.text[lang]||q.text.tt);card.append(status,title);
+      for(const option of q.options){
+        const row=document.createElement('div'),key=document.createElement('b'),value=document.createElement('span');row.className='review-option'+(option.key===mark.correct?' right':option.key===mark.selected?' wrong':'');key.textContent=option.key;value.textContent=option.text[lang]||option.text.tt;row.append(key,value);
+        if(option.key===mark.correct||option.key===mark.selected){const note=document.createElement('em');note.textContent=option.key===mark.correct?l.correct:l.selected;row.append(note)}card.append(row)
+      }
+      box.append(card)
+    }
+    box.hidden=false
+  }
+  const originalApi=api;
+  api=async function(action,extra){const result=await originalApi(action,extra);if(action==='submit')setTimeout(()=>draw(result.review),0);return result};
+  $('repeatTest').addEventListener('click',()=>{box.hidden=true;box.replaceChildren()});
+  for(const id of ['ru','tt'])$(id).addEventListener('click',()=>{if(lastResult&&!$('resultBox').hidden)draw(lastResult.review)});
+})();
+</script>
 </body>
 </html>
