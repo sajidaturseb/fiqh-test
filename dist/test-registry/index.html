@@ -45,6 +45,37 @@ html,body{max-width:100%;overflow-x:hidden}
 .lesson-period{margin:15px 0 2px;padding:10px 15px;border-radius:10px;background:#d6eee8;color:#0d4d4c;font-weight:800}.lesson-period:not(:first-child){margin-top:29px}
 .landing-panel{box-shadow:0 19px 40px #072d2b24}body:has(#landingPanel[hidden]) .hero{padding-bottom:50px}body:has(#landingPanel[hidden]) .hero-body{padding-top:24px}body:has(#landingPanel[hidden]) .hero-body h1{font-size:clamp(2rem,5vw,2.8rem)}
 @media(max-width:550px){.subject-card{min-height:90px;padding:17px 61px 16px 18px}.subject-card strong{font-size:1.08rem}.lesson-card{gap:10px;padding:14px}.lesson-number{width:37px;height:37px}.lesson-arrow{width:39px;height:39px}.lesson-copy h3{font-size:1.12rem}}
+
+.hadith-card{position:relative;overflow:hidden;margin:25px 0 20px;padding:26px 28px;border:1px solid #e7cb94;border-radius:22px;background:radial-gradient(circle at 94% 10%,#fff8df 0,#fff8df00 33%),linear-gradient(135deg,#fffdf6,#f8ead0);box-shadow:0 12px 28px #3c6d6020,0 4px 0 #d9bd82}
+.hadith-card::before{content:"✦";position:absolute;right:21px;top:9px;color:#c68d39;font-size:2.7rem;opacity:.58}
+.hadith-card .kicker{color:#8b592a;font-weight:800;letter-spacing:.1em}
+.hadith-card h3{position:relative;margin:7px 0 13px;color:#56391f;font:800 clamp(1.35rem,4vw,1.9rem)/1.2 Arial,"Segoe UI",sans-serif}
+.hadith-card blockquote{position:relative;margin:0 0 12px;max-width:650px;color:#244945;font-size:clamp(1.06rem,3vw,1.25rem);font-weight:700;line-height:1.5}
+.hadith-card a{color:#80531f;font-weight:700;text-underline-offset:3px}
+.results-door{display:flex;align-items:center;width:100%;gap:16px;margin:0 0 8px;padding:18px 20px;border:2px solid #a8d5c5;border-radius:18px;background:linear-gradient(105deg,#f7fffb,#e4f5ec);color:#164c42;text-align:left;box-shadow:0 5px 0 #9bc8b8;transition:transform .15s}
+.results-door:hover{transform:translateY(-2px)}
+.results-door .door-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:#0c6b60;color:#fff;font-size:1.5rem}
+.results-door .door-copy{display:grid;gap:2px;flex:1}.results-door strong{font-size:1.2rem}.results-door small{font-size:.94rem;line-height:1.35;color:#49665e}
+.results-door .door-arrow{font-size:1.8rem;font-weight:800}
+.results-panel{background:linear-gradient(160deg,#fffaf0,#f4fbf7);border-color:#dfd6ba}
+.results-panel h2{margin-bottom:10px;color:#174b44}
+.results-intro{margin:22px 0;padding:20px 23px;border-radius:18px;background:#e5f3eb;border:1px solid #bad7c6}
+.results-intro strong{display:block;font-size:1.18rem;color:#164b40}.results-intro p{margin:8px 0 0;color:#43645a}
+.results-count{display:inline-block;margin-top:13px;padding:6px 13px;border-radius:999px;background:#fff9e9;color:#68502b;font-weight:800}
+.results-pages{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 15px}
+.results-pages button{padding:8px 14px;border:1px solid #b4d6c8;border-radius:999px;background:#fff;color:#174b44;font-weight:800}
+.results-pages button[aria-current="page"]{background:#0c6b60;border-color:#0c6b60;color:#fff}
+.results-grid{max-width:100%;overflow-x:auto;border:1px solid #cbded1;border-radius:16px;background:#fff}
+.results-grid table{width:100%;border-collapse:collapse;table-layout:fixed}
+.results-grid th,.results-grid td{padding:11px 7px;border-right:1px solid #e1eae3;border-bottom:1px solid #e1eae3;text-align:center;font-size:1rem;line-height:1.25;overflow-wrap:anywhere}
+.results-grid th:last-child,.results-grid td:last-child{border-right:0}
+.results-grid thead th{position:sticky;top:0;background:#16685e;color:#fff;font-weight:800}
+.results-grid tbody th{width:62px;background:#f4f3e9;color:#564c35;font-weight:800}
+.results-grid tbody td.done{background:#e2f3e9;color:#124c3d;font-weight:800}
+.results-grid tbody td.pending{color:#8fa49b}
+.results-grid tbody td.unavailable{background:#fafbf8;color:#c6d1c9}
+.results-grid tr:last-child th,.results-grid tr:last-child td{border-bottom:0}
+@media(max-width:600px){.hadith-card{padding:22px 19px}.results-door{padding:15px 14px;gap:11px}.results-door .door-icon{width:42px;height:42px}.results-grid th,.results-grid td{padding:11px 4px;font-size:.93rem}.results-grid tbody th{width:48px}}
 </style>
 </head>
 <body>
@@ -57,7 +88,25 @@ html,body{max-width:100%;overflow-x:hidden}
   <p class="kicker" id="subjectKicker">Личный кабинет</p>
   <h2 id="subjectTitle">Кабинет преподавателя</h2>
   <p class="muted" id="subjectLead">Выберите предмет. Все предметы доступны; готовые тесты отмечены отдельно.</p>
+  <div class="hadith-card">
+    <p class="kicker" id="hadithKicker">Хадис Пророка ﷺ</p>
+    <h3 id="hadithTitle">Путь знания — путь к Раю</h3>
+    <blockquote id="hadithText">«Кто идёт путём поиска знания, тому Аллах облегчит путь к Раю».</blockquote>
+    <a id="hadithSource" href="https://sunnah.com/muslim:2699a" target="_blank" rel="noopener noreferrer">Сахих Муслим, 2699a</a>
+  </div>
+  <button class="results-door" id="myResultsButton" type="button"><span class="door-icon" aria-hidden="true">✦</span><span class="door-copy"><strong id="resultsDoorTitle">Мои результаты</strong><small id="resultsDoorHint">Последние баллы по каждому уроку</small></span><span class="door-arrow" aria-hidden="true">›</span></button>
   <div class="subject-grid" id="subjectList"></div>
+</section>
+<section class="panel results-panel" id="resultsPanel" hidden>
+  <div class="toolbar"><button class="back" id="backResults" type="button">← К предметам</button><span class="badge" id="resultsBadge">Личный кабинет</span></div>
+  <p class="kicker" id="resultsKicker">Ваш путь в знаниях</p>
+  <h2 id="resultsTitle">Мои результаты</h2>
+  <p class="muted" id="resultsLead">Предметы сверху, уроки слева. В клетке — балл последнего теста.</p>
+  <div class="results-intro"><strong id="resultsMotivation"></strong><span class="results-count" id="resultsCount" hidden></span></div>
+  <p class="muted" id="resultsBusy" hidden>Загружаем результаты…</p>
+  <p class="error" id="resultsError" role="alert"></p>
+  <div class="results-pages" id="resultsPages"></div>
+  <div class="results-grid" id="resultsTable"></div>
 </section>
 <section class="panel lessons-panel" id="lessonPanel" hidden>
   <div class="toolbar"><button class="back" id="backLesson" type="button">← К предметам</button><span class="badge" id="lessonGroup">Преподаватель</span></div>
@@ -79,8 +128,24 @@ subjectCatalog.splice(subjectCatalog.findIndex(item=>item.key==='teachTafsir'),0
 const words={
 ru:{brand:'Единый реестр тестов',eyebrow:'Единое пространство для учёбы',heroTitle:'Единый реестр тестов',heroLead:'Ваши предметы, уроки и результаты собраны в одном месте. Для входа нужен личный код.',landingKicker:'Ваш учебный кабинет',landingTitle:'Все предметы в одном месте',landingLead:'Выберите предмет, откройте урок и пройдите тест. Результат сохранится в журнале.',landingHint:'Один личный код открывает ваш кабинет.',startButton:'Войти в реестр',backLanding:'← На главную',entryKicker:'Личный доступ',entryTitle:'Вход по коду',entryLead:'Введите свой четырёхзначный код.',codeLabel:'Личный код',entryButton:'Войти в кабинет',backGroups:'← Другой код',subjectKicker:'Личный кабинет',subjectTitle:'Кабинет преподавателя',subjectLead:'Выберите предмет. Все предметы доступны; готовые тесты отмечены отдельно.',readySubject:'Тест готов',waitingSubject:'Тесты готовятся',emptySubject:'Тесты по этому предмету появятся здесь после подготовки.',lessonSectionKicker:'Уроки и тесты',backLesson:'← К предметам',lessonKicker:'Урок 1',lessonLead:'Ответьте на десять вопросов. Тест можно пройти ещё раз.',openTest:'Открыть тест',backSubject:'← К урокам',testKicker:'Фикх · урок 1',submitTest:'Показать результат',resultKicker:'Тест завершён',resultLead:'Ваша работа записана в журнале преподавателя.',repeatTest:'Пройти ещё раз',footer:'Результаты сохраняются в журнале преподавателя.',resultScore:(score,total)=>`${score} из ${total} верно`,invalid:'Проверьте код и попробуйте ещё раз.',missing:'Ответьте на все вопросы.',saving:'Отправляем результат…',retrySend:'Отправить ещё раз',sendFailed:'Работа не записана в журнале. Отправьте ещё раз.',last:'Последний',best:'Лучший',loadError:'Не удалось открыть тест. Попробуйте ещё раз.'},
 tt:{brand:'Бердәм тестлар реестры',eyebrow:'Уку өчен уртак мохит',heroTitle:'Бердәм тестлар реестры',heroLead:'Фәннәрегез, дәресләрегез һәм нәтиҗәләрегез бер урында тупланган. Керү өчен шәхси код кирәк.',landingKicker:'Шәхси уку кабинеты',landingTitle:'Барлык фәннәр бер урында',landingLead:'Фәнне сайлагыз, дәресне ачыгыз һәм тестны үтегез. Нәтиҗә журналда саклана.',landingHint:'Бер шәхси код сезнең кабинетны ача.',startButton:'Реестрга керү',backLanding:'← Баш биткә',entryKicker:'Шәхси керү',entryTitle:'Код белән керү',entryLead:'Дүрт цифрлы шәхси кодны кертегез.',codeLabel:'Шәхси код',entryButton:'Кабинетка керү',backGroups:'← Башка код',subjectKicker:'Шәхси кабинет',subjectTitle:'Остаз кабинеты',subjectLead:'Фәнне сайлагыз. Барлык фәннәр ачык; әзер тестлар аерым күрсәтелгән.',readySubject:'Тест әзер',waitingSubject:'Тестлар әзерләнә',emptySubject:'Бу фәннең тестлары әзер булгач монда күренәчәк.',lessonSectionKicker:'Дәресләр һәм тестлар',backLesson:'← Фәннәргә',lessonKicker:'1 нче дәрес',lessonLead:'Ун сорауга җавап бирегез. Тестны кабат үтәргә мөмкин.',openTest:'Тестны ачу',backSubject:'← Дәресләргә',testKicker:'Фикһ · 1 нче дәрес',submitTest:'Нәтиҗәне күрсәтергә',resultKicker:'Тест тәмамланды',resultLead:'Эшегез укытучы журналына теркәлде.',repeatTest:'Кабат үтү',footer:'Нәтиҗәләр укытучы журналында саклана.',resultScore:(score,total)=>`${score} / ${total} дөрес`,invalid:'Кодны тикшерегез һәм кабат кертегез.',missing:'Барлык сорауларга җавап бирегез.',saving:'Нәтиҗә җибәрелә…',retrySend:'Кабат җибәрергә',sendFailed:'Эшегез журналга теркәлмәде. Кабат җибәрергә кирәк.',last:'Соңгысы',best:'Иң яхшысы',loadError:'Тестны ачып булмады. Кабатлап карагыз.'}};
-const $=id=>document.getElementById(id);let lang='ru',code='',groups=[],group='',lesson=null,startedAt=0,attemptId='',lastResult=null,saveFailed=false,selectedSubject='',subjectAccess=new Set(),cabinet='teacher',readyLessons=[];const t=()=>words[lang];
-function show(id){for(const key of ['landingPanel','entryPanel','subjectPanel','lessonPanel','testPanel'])$(key).hidden=key!==id;window.scrollTo({top:0,behavior:'smooth'})}
+Object.assign(words.ru,{
+  hadithKicker:'Хадис Пророка ﷺ',hadithTitle:'Путь знания — путь к Раю',hadithText:'«Кто идёт путём поиска знания, тому Аллах облегчит путь к Раю».',hadithSource:'Сахих Муслим, 2699a',
+  resultsDoorTitle:'Мои результаты',resultsDoorHint:'Последние баллы по каждому уроку',backResults:'← К предметам',resultsBadge:'Личный кабинет',
+  resultsKicker:'Ваш путь в знаниях',resultsTitle:'Мои результаты',resultsLead:'Предметы сверху, уроки слева. В клетке — балл последнего теста.',
+  resultsBusy:'Загружаем результаты…',resultsZero:'Пока нет отправленных тестов. Начните с первого урока — результаты появятся здесь.',
+  resultsCount:(done,total)=>`Пройдено тестов: ${done} из ${total}`,lessonAxis:'Урок',
+  resultsMessages:['Машаллах! Вы прошли уже много тестов! Продолжайте в том же темпе!','Альхамдулиллях, вы прошли несколько тестов! Каждый новый тест укрепляет знания. Продолжайте!','Машаллах, первые результаты уже видны! Это хорошее начало. Впереди вас ждут новые успехи!']
+});
+Object.assign(words.tt,{
+  hadithKicker:'Пәйгамбәребез ﷺ хәдисе',hadithTitle:'Белем юлы — җәннәт юлы',hadithText:'«Кем гыйлем эзләп юлга чыкса, Аллаһ аңа җәннәткә илтүче юлны җиңеләйтер».',hadithSource:'Сәхих Мөслим, 2699a',
+  resultsDoorTitle:'Минем нәтиҗәләрем',resultsDoorHint:'Һәр дәреснең соңгы баллары',backResults:'← Фәннәргә кайту',resultsBadge:'Шәхси кабинет',
+  resultsKicker:'Белем юлындагы уңышларыгыз',resultsTitle:'Минем нәтиҗәләрем',resultsLead:'Өстә — фәннәр, сулда — дәресләр. Шакмакта — соңгы тест баллы.',
+  resultsBusy:'Нәтиҗәләр йөкләнә…',resultsZero:'Әлегә үтелгән тестлар юк. Беренче дәрестән башлагыз — нәтиҗәләрегез монда күренәчәк.',
+  resultsCount:(done,total)=>`Үтелгән тестлар: ${done} / ${total}`,lessonAxis:'Дәрес',
+  resultsMessages:['Мәә шәә Аллах! Бик күп тестлар үткәнсез! Шул рәвешле дәвам итегез!','Әлхәмдүлилләһ, сез инде берничә тест үткәнсез! Һәр яңа тест белемегезне ныгыта. Шулай дәвам итегез!','Мәә шәә Аллах, беренче нәтиҗәләрегез инде күренә! Бу — яхшы башлангыч. Сезне алда матур нәтиҗәләр көтә!']
+});
+const $=id=>document.getElementById(id);let lang='ru',code='',groups=[],group='',lesson=null,startedAt=0,attemptId='',lastResult=null,saveFailed=false,selectedSubject='',subjectAccess=new Set(),cabinet='teacher',readyLessons=[];const t=()=>words[lang];let myResultsData=null,resultsPage=0,resultsRequest=0;
+function show(id){for(const key of ['landingPanel','entryPanel','subjectPanel','resultsPanel','lessonPanel','testPanel'])$(key).hidden=key!==id;window.scrollTo({top:0,behavior:'smooth'})}
 async function api(action,extra={}){const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,code,...extra})});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||t().loadError);return data}
 function renderPrevious(data){$('previous').hidden=!data;if(data)$('previous').textContent=`${t().last}: ${data.last} / ${data.total} · ${t().best}: ${data.best} / ${data.total}`}
 const subjectTitlesRu={fiqh:'Тесты по фикху',alifba:'Тесты по азбуке Корана',tajwid:'Тесты по таджвиду',tilawat:'Тесты по изучению сур Корана',akhlaq:'Тесты по ахляку',aqida:'Тесты по акыде',tajwid1:'Тесты по таджвиду 1',tajwid2:'Тесты по таджвиду 2',sira:'Тесты по сире',prophets:'Тесты по истории пророков',dawat:'Тесты по дагвату',quranSystem:'Тесты по тафсиру и систематизации Корана',teachTafsir:'Тесты по методике преподавания тафсира',teachTajwid1:'Тесты по методике преподавания таджвида 1',teachTajwid2:'Тесты по методике преподавания таджвида 2',pedagogy:'Тесты по исламской педагогике',tafsir30:'Тесты по тафсиру 30-го джуза',tafsir29:'Тесты по тафсиру 29-го джуза',surahsYasinRahmanWaqia:'Тесты по сурам Ясин, Рахман, Вакиа'};
@@ -143,14 +208,66 @@ function cabinetLabel(){if(cabinet==='teacher')return lang==='ru'?'Кабине�
 function updateCabinetHeading(){const label=cabinetLabel();$('subjectTitle').textContent=label;$('selectedGroup').textContent=label;$('lessonGroup').textContent=label;$('testGroup').textContent=label;$('subjectLead').textContent=cabinet==='teacher'||cabinet==='ostazlar'?(lang==='ru'?'Выберите предмет. Готовые тесты отмечены зелёной стрелкой.':'Фәнне сайлагыз. Әзер тестлар яшел ук белән күрсәтелгән.'):(lang==='ru'?'Здесь показаны предметы с готовыми тестами. Выберите предмет и урок.':'Монда әзер тестлары булган фәннәр күрсәтелә. Фәнне һәм дәресне сайлагыз.')}
 function selectSubject(key){selectedSubject=key;renderSubjectDetail();show('lessonPanel')}
 async function openLesson(id,button){button.disabled=true;$('subjectNotice').hidden=false;$('subjectNotice').textContent=lang==='ru'?'Открываем урок…':'Дәрес ачыла…';try{const data=await api('questions',{group,subject:selectedSubject,lessonId:id,lang});lesson=data.lesson;renderPrevious(data.previous);$('testTitle').textContent=lesson.title[lang]||lesson.title.tt;$('subjectNotice').hidden=true;startTest()}catch(e){$('subjectNotice').textContent=e.message}finally{button.disabled=false}}
-async function enterCabinet(data){groups=data.groups||[];group=data.primaryGroup||groups[0];cabinet=data.cabinet||'teacher';subjectAccess=new Set(data.subjects||[]);readyLessons=data.readyLessons||[];selectedSubject='';lesson=null;if(!group||!subjectAccess.size)throw new Error(t().loadError);updateCabinetHeading();renderSubjects();show('subjectPanel')}
+async function enterCabinet(data){groups=data.groups||[];group=data.primaryGroup||groups[0];cabinet=data.cabinet||'teacher';subjectAccess=new Set(data.subjects||[]);readyLessons=data.readyLessons||[];myResultsData=null;resultsPage=0;selectedSubject='';lesson=null;if(!group||!subjectAccess.size)throw new Error(t().loadError);updateCabinetHeading();renderSubjects();show('subjectPanel')}
 function renderQuestions(){const root=$('questions');root.replaceChildren();for(const q of lesson.questions){const field=document.createElement('fieldset');field.className='question';const title=document.createElement('legend');title.textContent=`${q.number}. ${q.text[lang]||q.text.tt}`;field.append(title);const choices=document.createElement('div');choices.className='answers';for(const choice of q.options){const label=document.createElement('label');label.className='answer';const input=document.createElement('input');input.type='radio';input.name=`q${q.number}`;input.value=choice.key;const letter=document.createElement('b');letter.textContent=choice.key;const text=document.createElement('span');text.textContent=choice.text[lang]||choice.text.tt;label.append(input,letter,text);choices.append(label)}field.append(choices);root.append(field)}}
 function lessonKickerText(){const subject=subjectCatalog.find(item=>item.key===selectedSubject);const name=subject?.[lang]||'';const number=lesson?.number||lesson?.id||1;const course=lesson?.course&&selectedSubject!=='fiqh'?(lang==='ru'?' · '+lesson.course+' курс':' · '+lesson.course+' нче курс'):'';return lang==='ru'?name+course+' · урок '+number:name+course+' · '+number+' нче дәрес'}
 function startTest(){if(!lesson)return;attemptId=crypto.randomUUID();startedAt=Date.now();saveFailed=false;$('testKicker').textContent=lessonKickerText();$('submitTest').textContent=t().submitTest;$('testForm').hidden=false;$('resultBox').hidden=true;$('testError').textContent='';$('testError').classList.remove('save-error');renderQuestions();show('testPanel')}
-function renderLanguage(){document.documentElement.lang=lang;document.title=t().brand;for(const [key,value]of Object.entries(t()))if($(key)&&typeof value==='string')$(key).textContent=value;$('ru').classList.toggle('active',lang==='ru');$('tt').classList.toggle('active',lang==='tt');renderSubjects();if(selectedSubject)renderSubjectDetail();if(group)updateCabinetHeading();if(lastResult)$('score').textContent=t().resultScore(lastResult.score,lastResult.total);$('submitTest').textContent=saveFailed?t().retrySend:t().submitTest;if(saveFailed)$('testError').textContent=t().sendFailed;if(lesson){$('testKicker').textContent=lessonKickerText();$('testTitle').textContent=lesson.title[lang];if(!$('testPanel').hidden&&!$('testForm').hidden){const chosen=[...lesson.questions].map(q=>document.querySelector(`input[name="q${q.number}"]:checked`)?.value);renderQuestions();chosen.forEach((value,i)=>{if(value){const q=lesson.questions[i];const input=document.querySelector(`input[name="q${q.number}"][value="${value}"]`);if(input)input.checked=true}})}}}
+function renderResults(){
+  if(!myResultsData)return;
+  const done=Number(myResultsData.completedCount)||0,total=Number(myResultsData.availableCount)||0;
+  const messages=t().resultsMessages;
+  $('resultsMotivation').textContent=done===0?t().resultsZero:done>=Math.ceil(total*.75)?messages[0]:done<=3?messages[2]:messages[1];
+  $('resultsCount').hidden=total===0;
+  $('resultsCount').textContent=t().resultsCount(done,total);
+  const subjects=subjectCatalog.filter(item=>readyLessons.some(meta=>meta.subject===item.key));
+  const lessons=new Set(readyLessons.map(meta=>meta.subject+':'+meta.id));
+  const latest=new Map((myResultsData.results||[]).map(item=>[item.subject+':'+item.lessonId,item]));
+  const max=Math.max(0,...readyLessons.map(meta=>Number(meta.id)||0));
+  const pages=Math.ceil(max/25);
+  if(resultsPage>=pages)resultsPage=0;
+  const pagination=$('resultsPages');pagination.replaceChildren();
+  if(pages>1)for(let index=0;index<pages;index++){
+    const button=document.createElement('button');button.type='button';
+    button.textContent=(index*25+1)+'–'+Math.min((index+1)*25,max);
+    if(index===resultsPage)button.setAttribute('aria-current','page');
+    button.onclick=()=>{resultsPage=index;renderResults();$('resultsTitle').scrollIntoView({behavior:'smooth'})};
+    pagination.append(button);
+  }
+  const root=$('resultsTable');root.replaceChildren();
+  if(!subjects.length)return;
+  const table=document.createElement('table');
+  table.style.minWidth=subjects.length>4?(62+subjects.length*108)+'px':'100%';
+  const thead=document.createElement('thead'),head=document.createElement('tr');
+  const corner=document.createElement('th');corner.scope='col';corner.textContent=t().lessonAxis;head.append(corner);
+  for(const subject of subjects){const th=document.createElement('th');th.scope='col';th.textContent=subject[lang];head.append(th)}
+  thead.append(head);table.append(thead);
+  const tbody=document.createElement('tbody');
+  for(let number=resultsPage*25+1;number<=Math.min((resultsPage+1)*25,max);number++){
+    const row=document.createElement('tr'),label=document.createElement('th');label.scope='row';label.textContent=String(number).padStart(2,'0');row.append(label);
+    for(const subject of subjects){
+      const td=document.createElement('td'),key=subject.key+':'+number,result=latest.get(key);
+      if(!lessons.has(key)){td.className='unavailable';td.textContent='·'}
+      else if(result){td.className='done';td.textContent=result.score+'/'+result.total;td.title=(result.submittedAt||'').slice(0,10)}
+      else{td.className='pending';td.textContent='—'}
+      row.append(td);
+    }
+    tbody.append(row);
+  }
+  table.append(tbody);root.append(table);
+}
+async function openMyResults(){
+  const requestId=++resultsRequest;myResultsData=null;resultsPage=0;
+  $('resultsBusy').hidden=false;$('resultsBusy').textContent=t().resultsBusy;
+  $('resultsError').textContent='';$('resultsCount').hidden=true;
+  $('resultsMotivation').textContent='';$('resultsPages').replaceChildren();$('resultsTable').replaceChildren();
+  show('resultsPanel');
+  try{const data=await api('my-results');if(requestId!==resultsRequest)return;myResultsData=data;$('resultsBusy').hidden=true;renderResults()}
+  catch(error){if(requestId!==resultsRequest)return;$('resultsBusy').hidden=true;$('resultsError').textContent=error.message||t().loadError}
+}
+function renderLanguage(){document.documentElement.lang=lang;document.title=t().brand;for(const [key,value]of Object.entries(t()))if($(key)&&typeof value==='string')$(key).textContent=value;$('ru').classList.toggle('active',lang==='ru');$('tt').classList.toggle('active',lang==='tt');renderSubjects();if(myResultsData)renderResults();if(selectedSubject)renderSubjectDetail();if(group)updateCabinetHeading();if(lastResult)$('score').textContent=t().resultScore(lastResult.score,lastResult.total);$('submitTest').textContent=saveFailed?t().retrySend:t().submitTest;if(saveFailed)$('testError').textContent=t().sendFailed;if(lesson){$('testKicker').textContent=lessonKickerText();$('testTitle').textContent=lesson.title[lang];if(!$('testPanel').hidden&&!$('testForm').hidden){const chosen=[...lesson.questions].map(q=>document.querySelector(`input[name="q${q.number}"]:checked`)?.value);renderQuestions();chosen.forEach((value,i)=>{if(value){const q=lesson.questions[i];const input=document.querySelector(`input[name="q${q.number}"][value="${value}"]`);if(input)input.checked=true}})}}}
 $('entryForm').onsubmit=async event=>{event.preventDefault();code=$('codeInput').value.trim();$('entryError').textContent='';const button=$('entryButton');button.disabled=true;try{const data=await api('login');if(!data.groups?.length)throw new Error(t().invalid);await enterCabinet(data)}catch(e){$('entryError').textContent=e.message||t().invalid}finally{button.disabled=false}};
 $('codeInput').oninput=()=>{$('codeInput').value=$('codeInput').value.replace(/\D/g,'').slice(0,4);$('entryError').textContent=''};
-$('startButton').onclick=()=>show('entryPanel');$('backLanding').onclick=()=>show('landingPanel');$('backGroups').onclick=()=>{code='';group='';selectedSubject='';groups=[];lesson=null;readyLessons=[];subjectAccess=new Set();$('codeInput').value='';show('entryPanel')};$('backLesson').onclick=()=>show('subjectPanel');$('backSubject').onclick=()=>show('lessonPanel');$('repeatTest').onclick=startTest;
+$('startButton').onclick=()=>show('entryPanel');$('backLanding').onclick=()=>show('landingPanel');$('backGroups').onclick=()=>{code='';group='';selectedSubject='';groups=[];lesson=null;readyLessons=[];subjectAccess=new Set();myResultsData=null;resultsRequest++;$('codeInput').value='';show('entryPanel')};$('backLesson').onclick=()=>show('subjectPanel');$('backSubject').onclick=()=>show('lessonPanel');$('repeatTest').onclick=startTest;$('myResultsButton').onclick=openMyResults;$('backResults').onclick=()=>{resultsRequest++;show('subjectPanel')};
 $('testForm').onsubmit=async event=>{event.preventDefault();const answers=lesson.questions.map(q=>document.querySelector(`input[name="q${q.number}"]:checked`)?.value);if(answers.some(x=>!x)){$('testError').classList.remove('save-error');$('testError').textContent=t().missing;return}const button=$('submitTest');button.disabled=true;button.textContent=t().saving;$('testError').textContent='';$('testError').classList.remove('save-error');try{const result=await api('submit',{group,subject:selectedSubject,lessonId:lesson.id,answers,attemptId,durationSeconds:Math.round((Date.now()-startedAt)/1000)});saveFailed=false;lastResult=result;$('score').textContent=t().resultScore(result.score,result.total);$('testForm').hidden=true;$('resultBox').hidden=false;renderPrevious(result.previous);$('resultBox').scrollIntoView({behavior:'smooth'})}catch(e){saveFailed=true;$('testError').classList.add('save-error');$('testError').textContent=t().sendFailed;$('testError').scrollIntoView({behavior:'smooth',block:'center'})}finally{button.disabled=false;button.textContent=saveFailed?t().retrySend:t().submitTest}};
 $('ru').onclick=()=>{lang='ru';renderLanguage()};$('tt').onclick=()=>{lang='tt';renderLanguage()};renderLanguage();show('landingPanel');
 </script>
@@ -185,3 +302,4 @@ $('ru').onclick=()=>{lang='ru';renderLanguage()};$('tt').onclick=()=>{lang='tt';
 </script>
 </body>
 </html>
+
