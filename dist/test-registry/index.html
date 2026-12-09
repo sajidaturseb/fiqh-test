@@ -152,7 +152,8 @@ const subjectTitlesRu={fiqh:'Тесты по фикху',alifba:'Тесты по
 const subjectTitlesTt={tafsir30:'30 нчы җүз тәфсире буенча тестлар',tafsir29:'29 нчы җүз тәфсире буенча тестлар',surahsYasinRahmanWaqia:'Ясин, Рахман, Вакыйга сүрәләре буенча тестлар'};
 Object.assign(subjectTitlesRu,{teachAlifba:'Тесты по методике преподавания азбуки Корана',teachFiqh:'Тесты по методике преподавания фикха',teachAqida:'Тесты по методике преподавания акыды',prophetsAdvanced:'Тесты по истории пророков — продвинутый уровень'});
 Object.assign(subjectTitlesTt,{teachAlifba:'Коръән әлифбасын укыту методикасы буенча тестлар',teachFiqh:'Фикһ укыту методикасы буенча тестлар',teachAqida:'Гакыйдә укыту методикасы буенча тестлар',prophetsAdvanced:'Пәйгамбәрләр тарихы буенча тестлар — югары дәрәҗә'});
-function subjectHeading(subject){return lang==='ru'?subjectTitlesRu[subject.key]:subjectTitlesTt[subject.key]||'Тестлар: '+subject.tt}
+function onlyMulkTafsir(){const list=readyLessons.filter(meta=>meta.subject==='tafsir29');return list.length===4&&list.every(meta=>meta.id>=7&&meta.id<=10)}
+function subjectHeading(subject){if(subject.key==='tafsir29'&&onlyMulkTafsir())return lang==='ru'?'Тесты по суре «Мульк»':'«Мүлк» сүрәсе буенча тестлар';return lang==='ru'?subjectTitlesRu[subject.key]:subjectTitlesTt[subject.key]||'Тестлар: '+subject.tt}
 function renderSubjects(){
   const list=$('subjectList');list.replaceChildren();
   const assigned=subjectCatalog.filter(item=>subjectAccess.has(item.key));
@@ -169,7 +170,8 @@ function renderSubjects(){
     else if(subject.key==='aqida'){const total=cabinet==='course2'?25:50;status.textContent=lang==='ru'?`Готово: ${count} из ${total} уроков`:`Әзер: ${count}/${total} дәрес`;}
     else if(subject.key==='tafsir30'||subject.key==='tafsir29'){
       const russian=lessons.filter(meta=>meta.languages?.includes('ru')).length;
-      status.textContent=lang==='ru'?`${count} тестов на татарском · ${russian?russian+' на русском':'русский перевод готовится'}`:`Татарча ${count} тест әзер${russian?' · русча '+russian+' тест':''}`;
+      const noun=count%100>=11&&count%100<=14?'тестов':count%10===1?'тест':count%10>=2&&count%10<=4?'теста':'тестов';
+      status.textContent=lang==='ru'?`${count} ${noun} на татарском · ${russian?russian+' на русском':'русский перевод готовится'}`:`Татарча ${count} тест әзер${russian?' · русча '+russian+' тест':''}`;
     }else status.textContent=lang==='ru'?`Готовы тесты: ${count} уроков`:`Тестлар әзер: ${count} дәрес`;
     button.append(name,status);button.onclick=()=>selectSubject(subject.key);list.append(button);
   }
