@@ -62,6 +62,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .results-intro{margin:22px 0;padding:20px 23px;border-radius:18px;background:#e5f3eb;border:1px solid #bad7c6}
 .results-intro strong{display:block;font-size:1.18rem;color:#164b40}.results-intro p{margin:8px 0 0;color:#43645a}
 .results-count{display:inline-block;margin-top:13px;padding:6px 13px;border-radius:999px;background:#fff9e9;color:#68502b;font-weight:800}
+.results-subjects{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.results-subjects button{padding:9px 13px;border:1px solid #a9d1bf;border-radius:12px;background:#e7f5eb;color:#174b44;font-weight:800;text-align:left}
+.results-subjects button:focus-visible{outline:3px solid #ba8752;outline-offset:2px}
 .results-pages{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 15px}
 .results-pages button{padding:8px 14px;border:1px solid #b4d6c8;border-radius:999px;background:#fff;color:#174b44;font-weight:800}
 .results-pages button[aria-current="page"]{background:#0c6b60;border-color:#0c6b60;color:#fff}
@@ -105,6 +108,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <div class="results-intro"><strong id="resultsMotivation"></strong><span class="results-count" id="resultsCount" hidden></span></div>
   <p class="muted" id="resultsBusy" hidden>Загружаем результаты…</p>
   <p class="error" id="resultsError" role="alert"></p>
+  <div class="results-subjects" id="resultsSubjects" aria-label="Пройденные предметы"></div>
   <div class="results-pages" id="resultsPages"></div>
   <div class="results-grid" id="resultsTable"></div>
 </section>
@@ -221,12 +225,35 @@ function renderResults(){
   $('resultsMotivation').textContent=done===0?t().resultsZero:done>=Math.ceil(total*.75)?messages[0]:done<=3?messages[2]:messages[1];
   $('resultsCount').hidden=total===0;
   $('resultsCount').textContent=t().resultsCount(done,total);
-  const subjects=subjectCatalog.filter(item=>readyLessons.some(meta=>meta.subject===item.key));
   const lessons=new Set(readyLessons.map(meta=>meta.subject+':'+meta.id));
   const latest=new Map((myResultsData.results||[]).map(item=>[item.subject+':'+item.lessonId,item]));
+  const counts=new Map();
+  for(const item of myResultsData.results||[])counts.set(item.subject,(counts.get(item.subject)||0)+1);
+  const subjects=subjectCatalog.filter(item=>readyLessons.some(meta=>meta.subject===item.key));
+  if(cabinet==='teacher')subjects.sort((a,b)=>(counts.get(b.key)||0)-(counts.get(a.key)||0));
   const max=Math.max(0,...readyLessons.map(meta=>Number(meta.id)||0));
   const pages=Math.ceil(max/25);
+  if(resultsPage===null){
+    const first=subjects.find(item=>counts.get(item.key));
+    const ids=(myResultsData.results||[]).filter(item=>item.subject===first?.key).map(item=>Number(item.lessonId));
+    resultsPage=ids.length?Math.floor((Math.min(...ids)-1)/25):0;
+  }
   if(resultsPage>=pages)resultsPage=0;
+  const subjectLinks=$('resultsSubjects');subjectLinks.replaceChildren();
+  for(const subject of subjects.filter(item=>counts.get(item.key))){
+    const button=document.createElement('button');button.type='button';
+    button.textContent=`${subject[lang]} · ${counts.get(subject.key)}`;
+    button.onclick=()=>{
+      const ids=(myResultsData.results||[]).filter(item=>item.subject===subject.key).map(item=>Number(item.lessonId));
+      if(ids.length)resultsPage=Math.floor((Math.min(...ids)-1)/25);
+      renderResults();
+      const column=subjects.findIndex(item=>item.key===subject.key)+1;
+      const heading=$('resultsTable').querySelectorAll('thead th')[column];
+      if(heading)$('resultsTable').scrollLeft=Math.max(0,heading.offsetLeft-$('resultsTable').clientWidth/3);
+      $('resultsTitle').scrollIntoView({behavior:'smooth'});
+    };
+    subjectLinks.append(button);
+  }
   const pagination=$('resultsPages');pagination.replaceChildren();
   if(pages>1)for(let index=0;index<pages;index++){
     const button=document.createElement('button');button.type='button';
@@ -258,10 +285,10 @@ function renderResults(){
   table.append(tbody);root.append(table);
 }
 async function openMyResults(){
-  const requestId=++resultsRequest;myResultsData=null;resultsPage=0;
+  const requestId=++resultsRequest;myResultsData=null;resultsPage=null;
   $('resultsBusy').hidden=false;$('resultsBusy').textContent=t().resultsBusy;
   $('resultsError').textContent='';$('resultsCount').hidden=true;
-  $('resultsMotivation').textContent='';$('resultsPages').replaceChildren();$('resultsTable').replaceChildren();
+  $('resultsMotivation').textContent='';$('resultsSubjects').replaceChildren();$('resultsPages').replaceChildren();$('resultsTable').replaceChildren();
   show('resultsPanel');
   try{const data=await api('my-results');if(requestId!==resultsRequest)return;myResultsData=data;$('resultsBusy').hidden=true;renderResults()}
   catch(error){if(requestId!==resultsRequest)return;$('resultsBusy').hidden=true;$('resultsError').textContent=error.message||t().loadError}
