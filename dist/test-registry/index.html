@@ -158,7 +158,7 @@ Object.assign(subjectTitlesRu,{teachAlifba:'Тесты по методике п�
 Object.assign(subjectTitlesTt,{teachAlifba:'Коръән әлифбасын укыту методикасы буенча тестлар',teachFiqh:'Фикһ укыту методикасы буенча тестлар',teachAqida:'Гакыйдә укыту методикасы буенча тестлар',prophetsAdvanced:'Пәйгамбәрләр тарихы буенча тестлар — югары дәрәҗә'});
 function onlyMulkTafsir(){const list=readyLessons.filter(meta=>meta.subject==='tafsir29');return list.length===4&&list.every(meta=>meta.id>=7&&meta.id<=10)}
 const courseSubjects={fiqh:[1,2],aqida:[2,3],akhlaq:[1,2,3,4]};
-const courseWordsRu={1:'первого',2:'второго',3:'третьего',4:'четвёртого'};
+const courseWordsRu={1:'первый',2:'второй',3:'третий',4:'четвёртый'};
 function displaySubjects(){return subjectCatalog.filter(item=>subjectAccess.has(item.key)).flatMap(item=>{
   const courses=courseSubjects[item.key];
   return courses?courses.filter(course=>readyLessons.some(meta=>meta.subject===item.key&&Number(meta.course)===course))
@@ -166,7 +166,7 @@ function displaySubjects(){return subjectCatalog.filter(item=>subjectAccess.has(
 })}
 function lessonsFor(subject){return readyLessons.filter(meta=>meta.subject===(subject.baseKey||subject.key)&&(!subject.course||Number(meta.course)===subject.course))}
 function lessonNumber(meta){return meta.subject==='fiqh'&&Number(meta.course)===2?meta.id-25:Number(meta.number||meta.id)}
-function subjectHeading(subject){if(subject.course)return lang==='ru'?`Тесты по ${subject.ru.toLowerCase()} ${courseWordsRu[subject.course]} курса`:`${subject.tt} — ${subject.course} нче курс тестлары`;if(subject.key==='tafsir29'&&onlyMulkTafsir())return lang==='ru'?'Тесты по суре «Мульк»':'«Мүлк» сүрәсе буенча тестлар';return lang==='ru'?subjectTitlesRu[subject.key]:subjectTitlesTt[subject.key]||'Тестлар: '+subject.tt}
+function subjectHeading(subject){if(subject.course)return lang==='ru'?`${subject.ru} — ${courseWordsRu[subject.course]} курс`:`${subject.tt} — ${subject.course} нче курс`;if(subject.key==='tafsir29'&&onlyMulkTafsir())return lang==='ru'?'Тесты по суре «Мульк»':'«Мүлк» сүрәсе буенча тестлар';return lang==='ru'?subjectTitlesRu[subject.key]:subjectTitlesTt[subject.key]||'Тестлар: '+subject.tt}
 function renderSubjects(){
   const list=$('subjectList');list.replaceChildren();
   const assigned=displaySubjects();
@@ -180,7 +180,7 @@ function renderSubjects(){
     const name=document.createElement('strong');name.textContent=subjectHeading(subject);
     const status=document.createElement('span');
     if(!count)status.textContent=t().waitingSubject;
-    else if(subject.baseKey==='aqida'){status.textContent=lang==='ru'?`Готово: ${count} из 25 уроков`:`Әзер: ${count}/25 дәрес`;}
+    else if(subject.course){status.textContent=lang==='ru'?`Готовые тесты: ${count}`:`Тестлар әзер: ${count}`;}
     else if(subject.key==='tafsir30'||subject.key==='tafsir29'){
       const russian=lessons.filter(meta=>meta.languages?.includes('ru')).length;
       const noun=count%100>=11&&count%100<=14?'тестов':count%10===1?'тест':count%10>=2&&count%10<=4?'теста':'тестов';
