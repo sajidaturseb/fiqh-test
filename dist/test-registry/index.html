@@ -59,6 +59,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .results-door .door-arrow{font-size:1.8rem;font-weight:800}
 .results-panel{background:linear-gradient(160deg,#fffaf0,#f4fbf7);border-color:#dfd6ba}
 .results-panel h2{margin-bottom:10px;color:#174b44}
+.identity-card{margin:0 0 22px;padding:17px 20px;border:1px solid #a8d5c5;border-radius:16px;background:#f5fcf8;color:#164b40}
+.identity-card p{margin:0}.identity-card .identity-greeting{font-size:clamp(1.2rem,3.5vw,1.55rem);font-weight:800;line-height:1.3}
+.identity-card .identity-group{margin-top:8px;font-weight:700}.identity-card .identity-code{margin-top:7px;color:#49665e}
 .results-intro{margin:22px 0;padding:20px 23px;border-radius:18px;background:#e5f3eb;border:1px solid #bad7c6}
 .results-intro strong{display:block;font-size:1.18rem;color:#164b40}.results-intro p{margin:8px 0 0;color:#43645a}
 .results-count{display:inline-block;margin-top:13px;padding:6px 13px;border-radius:999px;background:#fff9e9;color:#68502b;font-weight:800}
@@ -88,6 +91,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <section class="panel entry entry-panel" id="entryPanel" hidden><button class="back" id="backLanding" type="button">К главной странице</button><p class="kicker" id="entryKicker">Личный доступ</p><h2 id="entryTitle">Вход по коду</h2><p class="muted entry-intro" id="entryLead">Введите свой четырёхзначный код.</p><form id="entryForm"><label for="codeInput" id="codeLabel">Личный код</label><div class="code-row"><input id="codeInput" class="code" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required aria-describedby="entryError"><button class="primary" id="entryButton" type="submit">Войти в кабинет</button></div><p class="error" id="entryError" role="alert"></p></form></section>
 <section class="panel cabinet-panel" id="subjectPanel" hidden>
   <div class="toolbar"><button class="back" id="backGroups" type="button">← Другой код</button><span class="badge" id="selectedGroup">Преподаватель</span></div>
+  <div class="identity-card"><p class="identity-greeting" id="cabinetGreeting"></p><p class="identity-group" id="cabinetGroup"></p><p class="identity-code" id="cabinetCode"></p></div>
   <p class="kicker" id="subjectKicker">Личный кабинет</p>
   <h2 id="subjectTitle">Кабинет преподавателя</h2>
   <p class="muted" id="subjectLead">Выберите предмет. Все предметы доступны; готовые тесты отмечены отдельно.</p>
@@ -102,6 +106,7 @@ html,body{max-width:100%;overflow-x:hidden}
 </section>
 <section class="panel results-panel" id="resultsPanel" hidden>
   <div class="toolbar"><button class="back" id="backResults" type="button">← К предметам</button><span class="badge" id="resultsBadge">Личный кабинет</span></div>
+  <div class="identity-card"><p class="identity-greeting" id="resultsGreeting"></p><p class="identity-group" id="resultsGroup"></p><p class="identity-code" id="resultsCode"></p></div>
   <p class="kicker" id="resultsKicker">Ваш путь в знаниях</p>
   <h2 id="resultsTitle">Мои результаты</h2>
   <p class="muted" id="resultsLead">Предметы сверху, уроки слева. В клетке — балл последнего теста.</p>
@@ -148,7 +153,7 @@ Object.assign(words.tt,{
   resultsCount:(done,total)=>`Үтелгән тестлар: ${done} / ${total}`,lessonAxis:'Дәрес',
   resultsMessages:['Мәә шәә Аллах! Бик күп тестлар үткәнсез! Шул рәвешле дәвам итегез!','Әлхәмдүлилләһ, сез инде берничә тест үткәнсез! Һәр яңа тест белемегезне ныгыта. Шулай дәвам итегез!','Мәә шәә Аллах, беренче нәтиҗәләрегез инде күренә! Бу — яхшы башлангыч. Сезне алда матур нәтиҗәләр көтә!']
 });
-const $=id=>document.getElementById(id);let lang='ru',code='',groups=[],group='',lesson=null,startedAt=0,attemptId='',lastResult=null,saveFailed=false,selectedSubject='',subjectAccess=new Set(),cabinet='teacher',readyLessons=[];const t=()=>words[lang];let myResultsData=null,resultsPage=0,resultsRequest=0;
+const $=id=>document.getElementById(id);let lang='ru',code='',groups=[],group='',displayName='',lesson=null,startedAt=0,attemptId='',lastResult=null,saveFailed=false,selectedSubject='',subjectAccess=new Set(),cabinet='teacher',readyLessons=[];const t=()=>words[lang];let myResultsData=null,resultsPage=0,resultsRequest=0;
 function show(id){for(const key of ['landingPanel','entryPanel','subjectPanel','resultsPanel','lessonPanel','testPanel'])$(key).hidden=key!==id;window.scrollTo({top:0,behavior:'smooth'})}
 async function api(action,extra={}){const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,code,...extra})});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||t().loadError);return data}
 function renderPrevious(data){$('previous').hidden=!data;if(data)$('previous').textContent=`${t().last}: ${data.last} / ${data.total} · ${t().best}: ${data.best} / ${data.total}`}
@@ -220,10 +225,32 @@ function renderSubjectDetail(){
   }
 }
 function cabinetLabel(){if(cabinet==='teacher')return lang==='ru'?'Кабинет преподавателя':'Остаз кабинеты';const course=cabinet.match(/^course([1-4])$/);if(course)return lang==='ru'?`Кабинет ${course[1]} курса`:`${course[1]} нче курс кабинеты`;const names={quran_school:['Школа чтения Корана','Коръән уку мәктәбе'],magrifat:['Магрифат','Мәгърифәт'],dawat:['Дагват','Дәгъват'],ostazlar:['Остазы','Остазлар']};return names[cabinet]?.[lang==='ru'?0:1]||cabinet}
-function updateCabinetHeading(){const label=cabinetLabel();$('subjectTitle').textContent=label;$('selectedGroup').textContent=label;$('lessonGroup').textContent=label;$('testGroup').textContent=label;$('subjectLead').textContent=cabinet==='teacher'||cabinet==='ostazlar'?(lang==='ru'?'Выберите предмет. Готовые тесты отмечены зелёной стрелкой.':'Фәнне сайлагыз. Әзер тестлар яшел ук белән күрсәтелгән.'):(lang==='ru'?'Здесь показаны предметы с готовыми тестами. Выберите предмет и урок.':'Монда әзер тестлары булган фәннәр күрсәтелә. Фәнне һәм дәресне сайлагыз.')}
+const russianMosqueGroups=new Set(['1 курс — 5 группа','3 курс — 4 группа']);
+function groupLabel(){
+  const online=group.match(/^Онлайн \d+ курс, (татар|рус) — (\d+) группа$/);
+  const mosque=group.match(/^\d+ курс — (\d+) группа$/);
+  const kum=group.match(/^КУМ — (\d+) группа$/);
+  const number=online?.[2]||mosque?.[1]||kum?.[1];
+  const russian=online?.[1]==='рус'||russianMosqueGroups.has(group);
+  const place=online?(lang==='ru'?'Онлайн':'Онлайн'):kum?'КУМ':(lang==='ru'?'Мечеть':'Мәчет');
+  if(!number)return `«${group}»`;
+  return lang==='ru'?`${number}-я ${russian?'русская ':''}группа «${place}»`:`${number} нче ${russian?'рус ':''}төркем «${place}»`;
+}
+function renderIdentity(){
+  const greeting=lang==='ru'?'Ассаляму алейкум':'Әссәламү галәйкүм';
+  const title=displayName?`${greeting}, ${displayName}!`:`${greeting}!`;
+  const description=cabinet==='teacher'?'Мөгаллимә-остаз':lang==='ru'?`Ученик. ${cabinetLabel()}, ваша группа — ${groupLabel()}.`:`Укучы. ${cabinetLabel()}, сезнең төркем — ${groupLabel()}.`;
+  const personalCode=lang==='ru'?`Личный код: ${code}`:`Шәхси код: ${code}`;
+  for(const prefix of ['cabinet','results']){
+    $(prefix+'Greeting').textContent=title;
+    $(prefix+'Group').textContent=description;
+    $(prefix+'Code').textContent=personalCode;
+  }
+}
+function updateCabinetHeading(){const label=cabinetLabel();$('subjectTitle').textContent=label;$('selectedGroup').textContent=label;$('lessonGroup').textContent=label;$('testGroup').textContent=label;$('subjectLead').textContent=cabinet==='teacher'||cabinet==='ostazlar'?(lang==='ru'?'Выберите предмет. Готовые тесты отмечены зелёной стрелкой.':'Фәнне сайлагыз. Әзер тестлар яшел ук белән күрсәтелгән.'):(lang==='ru'?'Здесь показаны предметы с готовыми тестами. Выберите предмет и урок.':'Монда әзер тестлары булган фәннәр күрсәтелә. Фәнне һәм дәресне сайлагыз.');renderIdentity()}
 function selectSubject(key){selectedSubject=key;renderSubjectDetail();show('lessonPanel')}
 async function openLesson(id,button){button.disabled=true;$('subjectNotice').hidden=false;$('subjectNotice').textContent=lang==='ru'?'Открываем урок…':'Дәрес ачыла…';try{const data=await api('questions',{group,subject:selectedSubject.split('@')[0],lessonId:id,lang});lesson=data.lesson;renderPrevious(data.previous);$('testTitle').textContent=lesson.title[lang]||lesson.title.tt;$('subjectNotice').hidden=true;startTest()}catch(e){$('subjectNotice').textContent=e.message}finally{button.disabled=false}}
-async function enterCabinet(data){groups=data.groups||[];group=data.primaryGroup||groups[0];cabinet=data.cabinet||'teacher';subjectAccess=new Set(data.subjects||[]);readyLessons=data.readyLessons||[];myResultsData=null;resultsPage=0;selectedSubject='';lesson=null;if(!group||!subjectAccess.size)throw new Error(t().loadError);updateCabinetHeading();renderSubjects();show('subjectPanel')}
+async function enterCabinet(data){groups=data.groups||[];group=data.primaryGroup||groups[0];cabinet=data.cabinet||'teacher';displayName=String(data.displayName||'').trim();subjectAccess=new Set(data.subjects||[]);readyLessons=data.readyLessons||[];myResultsData=null;resultsPage=0;selectedSubject='';lesson=null;if(!group||!subjectAccess.size)throw new Error(t().loadError);updateCabinetHeading();renderSubjects();show('subjectPanel')}
 function renderQuestions(){const root=$('questions');root.replaceChildren();for(const q of lesson.questions){const field=document.createElement('fieldset');field.className='question';const title=document.createElement('legend');title.textContent=`${q.number}. ${q.text[lang]||q.text.tt}`;field.append(title);const choices=document.createElement('div');choices.className='answers';for(const choice of q.options){const label=document.createElement('label');label.className='answer';const input=document.createElement('input');input.type='radio';input.name=`q${q.number}`;input.value=choice.key;const letter=document.createElement('b');letter.textContent=choice.key;const text=document.createElement('span');text.textContent=choice.text[lang]||choice.text.tt;label.append(input,letter,text);choices.append(label)}field.append(choices);root.append(field)}}
 function lessonKickerText(){const subject=displaySubjects().find(item=>item.key===selectedSubject);const name=subject?.[lang]||'';const number=lessonNumber({...lesson,subject:subject?.baseKey||subject?.key,course:subject?.course||lesson?.course});const course=subject?.course?(lang==='ru'?' · '+subject.course+' курс':' · '+subject.course+' нче курс'):'';return lang==='ru'?name+course+' · урок '+number:name+course+' · '+number+' нче дәрес'}
 function startTest(){if(!lesson)return;attemptId=crypto.randomUUID();startedAt=Date.now();saveFailed=false;$('testKicker').textContent=lessonKickerText();$('submitTest').textContent=t().submitTest;$('testForm').hidden=false;$('resultBox').hidden=true;$('testError').textContent='';$('testError').classList.remove('save-error');renderQuestions();show('testPanel')}
@@ -303,7 +330,7 @@ async function openMyResults(){
 function renderLanguage(){document.documentElement.lang=lang;document.title=t().brand;for(const [key,value]of Object.entries(t()))if($(key)&&typeof value==='string')$(key).textContent=value;$('ru').classList.toggle('active',lang==='ru');$('tt').classList.toggle('active',lang==='tt');renderSubjects();if(myResultsData)renderResults();if(selectedSubject)renderSubjectDetail();if(group)updateCabinetHeading();if(lastResult)$('score').textContent=t().resultScore(lastResult.score,lastResult.total);$('submitTest').textContent=saveFailed?t().retrySend:t().submitTest;if(saveFailed)$('testError').textContent=t().sendFailed;if(lesson){$('testKicker').textContent=lessonKickerText();$('testTitle').textContent=lesson.title[lang];if(!$('testPanel').hidden&&!$('testForm').hidden){const chosen=[...lesson.questions].map(q=>document.querySelector(`input[name="q${q.number}"]:checked`)?.value);renderQuestions();chosen.forEach((value,i)=>{if(value){const q=lesson.questions[i];const input=document.querySelector(`input[name="q${q.number}"][value="${value}"]`);if(input)input.checked=true}})}}}
 $('entryForm').onsubmit=async event=>{event.preventDefault();code=$('codeInput').value.trim();$('entryError').textContent='';const button=$('entryButton');button.disabled=true;try{const data=await api('login');if(!data.groups?.length)throw new Error(t().invalid);await enterCabinet(data)}catch(e){$('entryError').textContent=e.message||t().invalid}finally{button.disabled=false}};
 $('codeInput').oninput=()=>{$('codeInput').value=$('codeInput').value.replace(/\D/g,'').slice(0,4);$('entryError').textContent=''};
-$('startButton').onclick=()=>show('entryPanel');$('backLanding').onclick=()=>show('landingPanel');$('backGroups').onclick=()=>{code='';group='';selectedSubject='';groups=[];lesson=null;readyLessons=[];subjectAccess=new Set();myResultsData=null;resultsRequest++;$('codeInput').value='';show('entryPanel')};$('backLesson').onclick=()=>show('subjectPanel');$('backSubject').onclick=()=>show('lessonPanel');$('repeatTest').onclick=startTest;$('myResultsButton').onclick=openMyResults;$('backResults').onclick=()=>{resultsRequest++;show('subjectPanel')};
+$('startButton').onclick=()=>show('entryPanel');$('backLanding').onclick=()=>show('landingPanel');$('backGroups').onclick=()=>{code='';group='';displayName='';selectedSubject='';groups=[];lesson=null;readyLessons=[];subjectAccess=new Set();myResultsData=null;resultsRequest++;$('codeInput').value='';show('entryPanel')};$('backLesson').onclick=()=>show('subjectPanel');$('backSubject').onclick=()=>show('lessonPanel');$('repeatTest').onclick=startTest;$('myResultsButton').onclick=openMyResults;$('backResults').onclick=()=>{resultsRequest++;show('subjectPanel')};
 $('testForm').onsubmit=async event=>{event.preventDefault();const answers=lesson.questions.map(q=>document.querySelector(`input[name="q${q.number}"]:checked`)?.value);if(answers.some(x=>!x)){$('testError').classList.remove('save-error');$('testError').textContent=t().missing;return}const button=$('submitTest');button.disabled=true;button.textContent=t().saving;$('testError').textContent='';$('testError').classList.remove('save-error');try{const result=await api('submit',{group,subject:selectedSubject.split('@')[0],lessonId:lesson.id,answers,attemptId,durationSeconds:Math.round((Date.now()-startedAt)/1000)});saveFailed=false;lastResult=result;$('score').textContent=t().resultScore(result.score,result.total);$('testForm').hidden=true;$('resultBox').hidden=false;renderPrevious(result.previous);$('resultBox').scrollIntoView({behavior:'smooth'})}catch(e){saveFailed=true;$('testError').classList.add('save-error');$('testError').textContent=t().sendFailed;$('testError').scrollIntoView({behavior:'smooth',block:'center'})}finally{button.disabled=false;button.textContent=saveFailed?t().retrySend:t().submitTest}};
 $('ru').onclick=()=>{lang='ru';renderLanguage()};$('tt').onclick=()=>{lang='tt';renderLanguage()};renderLanguage();show('landingPanel');
 </script>
