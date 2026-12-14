@@ -57,7 +57,7 @@
     app.innerHTML = `
       <section class="book-cover" aria-labelledby="bookTitle">
         <div class="book-cover-inner">
-          <p class="book-kicker">✦ &nbsp; ${tr("УКЫТУЧЫЛАР ӨЧЕН", "ДЛЯ ПРЕПОДАВАТЕЛЕЙ")}</p>
+          <p class="book-kicker">✦ &nbsp; ${tr("УКУ ЯРДӘМЛЕГЕ", "УЧЕБНОЕ ПОСОБИЕ")}</p>
           <h1 id="bookTitle">Фикһ китабы</h1>
           <p class="book-subtitle">${tr("«Фикһ китабы»на электрон ярдәмлек", "Электронное пособие к «Фикһ китабы»")}</p>
           <p class="book-cover-meta">${tr("7 бүлек · 50 дәрес", "7 разделов · 50 уроков")}</p>
