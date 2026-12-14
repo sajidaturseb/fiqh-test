@@ -119,3 +119,83 @@ body.book-body {
   body.book-body { background: white; }
   .book-page { border: 0; box-shadow: none; }
 }
+
+/* Fiqh series: quiet emerald, ivory paper and restrained gold. */
+body.book-body {
+  background: radial-gradient(circle at 8% 2%, #e8f4ec, transparent 27rem),
+              linear-gradient(140deg, #f3f8f3 0%, #f8faf6 55%, #f8f4e9 100%);
+  color: #173c34;
+}
+.book-header {
+  border-color: #c9ded1;
+  background: rgba(249, 253, 248, .96);
+  box-shadow: 0 8px 26px rgba(13, 61, 55, .08);
+}
+.book-brand { color: #104c43; }
+.book-brand span:first-child { background: #155950; color: #f0d58f; }
+.book-language { border-color: #c8dfd1; background: #fffefa; border-radius: 15px; }
+.book-language button { border-radius: 11px; color: #24584d; }
+.book-language button.active { background: #174e42; color: #fffdf5; box-shadow: none; }
+.book-cover {
+  display: flex; align-items: center; justify-content: flex-start;
+  min-height: 490px; padding: clamp(42px, 7vw, 78px);
+  border: 0; border-radius: 38px;
+  background: radial-gradient(circle at 88% 20%, rgba(128, 185, 153, .22), transparent 28%),
+              linear-gradient(115deg, #103f39 0%, #18574c 56%, #26745d 100%);
+  box-shadow: 0 23px 42px rgba(20, 70, 53, .16);
+  text-align: left;
+}
+.book-cover::before {
+  inset: 23px; border: 1.5px solid rgba(226, 198, 129, .68); border-radius: 24px;
+}
+.book-cover::after { content: none; }
+.book-cover-inner { max-width: 760px; margin: 0; }
+.book-kicker { color: #e8cc8d; font-size: .88rem; letter-spacing: .17em; }
+.book-cover h1 {
+  max-width: 800px; color: #fffaf0;
+  font: 700 clamp(3.2rem, 7vw, 6.4rem)/1.07 Georgia, "Noto Serif", serif;
+}
+.book-subtitle { max-width: 680px; margin: 22px 0 0; color: #f6f7eb; font-size: clamp(1.15rem, 2.5vw, 1.55rem); }
+.book-cover-meta { margin: 26px 0 28px; color: #e9d8b0; font-size: 1rem; }
+.book-start { background: #f6edce; color: #12443c; box-shadow: 0 5px 0 #b8a572; }
+.book-start:hover { background: #fff7da; }
+.book-monogram {
+  position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+  display: grid; place-content: center; gap: 7px;
+  width: clamp(150px, 18vw, 214px); aspect-ratio: 1;
+  border: 2px solid #d7c27f; border-radius: 22px;
+  box-shadow: inset 0 0 0 10px #1c6152, inset 0 0 0 11px #a5b88a;
+  color: #e7d199; text-align: center; pointer-events: none;
+}
+.book-monogram span { font: 700 clamp(3.2rem, 7vw, 5rem)/1 Georgia, serif; }
+.book-monogram small { font: 800 .85rem/1.1 Manrope, sans-serif; letter-spacing: .16em; }
+.book-intro h2 { color: #124b42; }
+.book-eyebrow { color: #9c7435; }
+.book-intro p:last-child { color: #536d62; }
+.book-chapter { border-color: #d5e5d8; background: #fffefa; box-shadow: 0 11px 27px rgba(30, 78, 57, .07); }
+.book-chapter-head { background: linear-gradient(100deg, #dcefe4, #f6f8ed); border-top: 4px solid #bc9a55; }
+.book-chapter-number { background: #15594c; }
+.book-chapter-head h2 { color: #144c42; }
+.book-chapter-head p { color: #516e61; }
+.book-chapter-pages, .book-lesson-number { color: #9b7234; }
+.book-lesson-list { background: #deebe2; }
+.book-lesson-link { background: #fffefa; color: #1b4c3f; }
+.book-lesson-link:hover { background: #eef7ef; }
+.book-breadcrumb a, .book-pager a { border-color: #c7dfd1; background: #fffefa; color: #155447; }
+.book-page { border-color: #d3e2d5; background: #fffefa; box-shadow: 0 16px 38px rgba(30, 76, 57, .08); }
+.book-page-head { background: linear-gradient(125deg, #10443d, #246a55); }
+.book-page-head .book-eyebrow { color: #edd399; }
+.book-page-title > span { border-color: #e8d095; color: #f1dbab; }
+.book-page-reference { color: #fff8e9; }
+.book-student-link { border-top-color: #d8e6d9; }
+.book-student-link a { color: #155e4b; }
+.book-footer { color: #65796b; }
+@media (max-width: 720px) {
+  .book-cover { min-height: 455px; padding: 48px 27px; border-radius: 24px; }
+  .book-cover::before { inset: 11px; border-radius: 17px; }
+  .book-cover h1 { font-size: clamp(2.8rem, 12vw, 4.7rem); }
+  .book-monogram { right: 20px; top: auto; bottom: 17px; width: 100px; transform: none; opacity: .25; border-radius: 13px; }
+  .book-monogram span { font-size: 2.8rem; }
+  .book-monogram small { font-size: .6rem; }
+  .book-cover-meta { margin-bottom: 25px; }
+}

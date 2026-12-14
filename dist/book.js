@@ -57,13 +57,13 @@
     app.innerHTML = `
       <section class="book-cover" aria-labelledby="bookTitle">
         <div class="book-cover-inner">
-          <span class="book-star" aria-hidden="true">✦</span>
-          <p class="book-kicker">${tr("ЭЛЕКТРОН ЯРДӘМЛЕК", "ЭЛЕКТРОННОЕ ПОСОБИЕ")}</p>
+          <p class="book-kicker">✦ &nbsp; ${tr("УКЫТУЧЫЛАР ӨЧЕН", "ДЛЯ ПРЕПОДАВАТЕЛЕЙ")}</p>
           <h1 id="bookTitle">Фикһ китабы</h1>
           <p class="book-subtitle">${tr("«Фикһ китабы»на электрон ярдәмлек", "Электронное пособие к «Фикһ китабы»")}</p>
           <p class="book-cover-meta">${tr("7 бүлек · 50 дәрес", "7 разделов · 50 уроков")}</p>
           <a class="book-start" href="#contents">${tr("Эчтәлекне ачарга", "Открыть оглавление")} <span aria-hidden="true">↓</span></a>
         </div>
+        <div class="book-monogram" aria-hidden="true"><span>ФК</span><small>01—50</small></div>
       </section>
       <section class="book-intro" id="contents">
         <p class="book-eyebrow">${tr("БЕР КИТАПТА", "В ОДНОЙ КНИГЕ")}</p>
