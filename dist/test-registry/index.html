@@ -80,6 +80,8 @@ html,body{max-width:100%;overflow-x:hidden}
 .results-grid tbody td.done{background:#e2f3e9;color:#124c3d;font-weight:800}
 .results-grid tbody td.pending{color:#8fa49b}
 .results-grid tbody td.unavailable{background:#fafbf8;color:#c6d1c9}
+.results-grid thead th.lesson-repeat{width:52px;background:#0f5a52}
+.results-grid tbody th.lesson-repeat{width:52px;background:#edf4e9;color:#315044}
 .results-grid tr:last-child th,.results-grid tr:last-child td{border-bottom:0}
 @media(max-width:600px){.hadith-card{padding:22px 19px}.results-door{padding:15px 14px;gap:11px}.results-door .door-icon{width:42px;height:42px}.results-grid th,.results-grid td{padding:11px 4px;font-size:.93rem}.results-grid tbody th{width:48px}}
 </style>
@@ -281,7 +283,8 @@ function renderResults(){
       const ids=lessonsFor(subject).filter(meta=>latest.has(meta.subject+':'+meta.id)).map(meta=>subject.course?lessonNumber(meta):Number(meta.id));
       if(ids.length)resultsPage=Math.floor((Math.min(...ids)-1)/25);
       renderResults();
-      const column=subjects.findIndex(item=>item.key===subject.key)+1;
+      const index=subjects.findIndex(item=>item.key===subject.key);
+      const column=index+1+Math.floor(index/4);
       const heading=$('resultsTable').querySelectorAll('thead th')[column];
       if(heading)$('resultsTable').scrollLeft=Math.max(0,heading.offsetLeft-$('resultsTable').clientWidth/3);
       $('resultsTitle').scrollIntoView({behavior:'smooth'});
@@ -299,21 +302,22 @@ function renderResults(){
   const root=$('resultsTable');root.replaceChildren();
   if(!subjects.length)return;
   const table=document.createElement('table');
-  table.style.minWidth=subjects.length>4?(62+subjects.length*108)+'px':'100%';
+  table.style.minWidth=subjects.length>4?(62+subjects.length*108+Math.floor((subjects.length-1)/4)*52)+'px':'100%';
   const thead=document.createElement('thead'),head=document.createElement('tr');
   const corner=document.createElement('th');corner.scope='col';corner.textContent=t().lessonAxis;head.append(corner);
-  for(const subject of subjects){const th=document.createElement('th');th.scope='col';th.textContent=subject[lang]+(subject.course?lang==='ru'?' · '+subject.course+' курс':' · '+subject.course+' нче курс':'');head.append(th)}
+  subjects.forEach((subject,index)=>{const th=document.createElement('th');th.scope='col';th.textContent=subject[lang]+(subject.course?lang==='ru'?' · '+subject.course+' курс':' · '+subject.course+' нче курс':'');head.append(th);if((index+1)%4===0&&index<subjects.length-1){const repeat=document.createElement('th');repeat.scope='col';repeat.className='lesson-repeat';repeat.textContent=t().lessonAxis;head.append(repeat)}})
   thead.append(head);table.append(thead);
   const tbody=document.createElement('tbody');
   for(let number=resultsPage*25+1;number<=Math.min((resultsPage+1)*25,max);number++){
     const row=document.createElement('tr'),label=document.createElement('th');label.scope='row';label.textContent=String(number).padStart(2,'0');row.append(label);
-    for(const subject of subjects){
+    subjects.forEach((subject,index)=>{
       const td=document.createElement('td'),meta=lessonsFor(subject).find(item=>(subject.course?lessonNumber(item):Number(item.id))===number),result=meta?latest.get(meta.subject+':'+meta.id):null;
       if(!meta){td.className='unavailable';td.textContent='·'}
       else if(result){td.className='done';td.textContent=result.score+'/'+result.total;td.title=(result.submittedAt||'').slice(0,10)}
       else{td.className='pending';td.textContent='—'}
       row.append(td);
-    }
+      if((index+1)%4===0&&index<subjects.length-1){const repeat=document.createElement('th');repeat.scope='row';repeat.className='lesson-repeat';repeat.textContent=String(number).padStart(2,'0');row.append(repeat)}
+    });
     tbody.append(row);
   }
   table.append(tbody);root.append(table);
@@ -365,4 +369,5 @@ $('ru').onclick=()=>{lang='ru';renderLanguage()};$('tt').onclick=()=>{lang='tt';
 </script>
 </body>
 </html>
+
 
