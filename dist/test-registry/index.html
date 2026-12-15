@@ -171,8 +171,18 @@ function displaySubjects(){return subjectCatalog.filter(item=>subjectAccess.has(
   return courses?courses.filter(course=>readyLessons.some(meta=>meta.subject===item.key&&Number(meta.course)===course))
     .map(course=>({...item,baseKey:item.key,key:`${item.key}@${course}`,course})): [item];
 })}
-function lessonsFor(subject){return readyLessons.filter(meta=>meta.subject===(subject.baseKey||subject.key)&&(!subject.course||Number(meta.course)===subject.course))}
-function lessonNumber(meta){return meta.subject==='fiqh'&&Number(meta.course)===2?meta.id-25:Number(meta.number||meta.id)}
+const tafsir29Program=[1,2,3,4,5,6,32,33,34,29,30,31,25,26,27,28,22,23,24,19,20,21,15,16,17,18,11,12,13,14,7,8,9,10];
+const tafsir29Position=new Map(tafsir29Program.map((id,index)=>[id,index+1]));
+function lessonsFor(subject){
+  const rows=readyLessons.filter(meta=>meta.subject===(subject.baseKey||subject.key)&&(!subject.course||Number(meta.course)===subject.course));
+  return (subject.baseKey||subject.key)==='tafsir29'&&!onlyMulkTafsir()
+    ? rows.sort((a,b)=>(tafsir29Position.get(Number(a.id))||99)-(tafsir29Position.get(Number(b.id))||99))
+    : rows;
+}
+function lessonNumber(meta){
+  if(meta.subject==='tafsir29'&&!onlyMulkTafsir())return tafsir29Position.get(Number(meta.id))||Number(meta.number||meta.id);
+  return meta.subject==='fiqh'&&Number(meta.course)===2?meta.id-25:Number(meta.number||meta.id);
+}
 function subjectHeading(subject){if(subject.course)return lang==='ru'?`${subject.ru} — ${courseWordsRu[subject.course]} курс`:`${subject.tt} — ${subject.course} нче курс`;if(subject.key==='tafsir29'&&onlyMulkTafsir())return lang==='ru'?'Тесты по суре «Мульк»':'«Мүлк» сүрәсе буенча тестлар';return lang==='ru'?subjectTitlesRu[subject.key]:subjectTitlesTt[subject.key]||'Тестлар: '+subject.tt}
 function renderSubjects(){
   const list=$('subjectList');list.replaceChildren();
@@ -267,11 +277,11 @@ function renderResults(){
   const subjects=displaySubjects().filter(item=>lessonsFor(item).length);
   const counts=new Map(subjects.map(subject=>[subject.key,lessonsFor(subject).filter(meta=>latest.has(meta.subject+':'+meta.id)).length]));
   if(cabinet==='teacher')subjects.sort((a,b)=>(counts.get(b.key)||0)-(counts.get(a.key)||0));
-  const max=Math.max(25,...subjects.flatMap(subject=>lessonsFor(subject).map(meta=>subject.course?lessonNumber(meta):Number(meta.id)||0)));
+  const max=Math.max(25,...subjects.flatMap(subject=>lessonsFor(subject).map(meta=>lessonNumber(meta)||0)));
   const pages=Math.ceil(max/25);
   if(resultsPage===null){
     const first=subjects.find(item=>counts.get(item.key));
-    const ids=first?lessonsFor(first).filter(meta=>latest.has(meta.subject+':'+meta.id)).map(meta=>first.course?lessonNumber(meta):Number(meta.id)):[];
+    const ids=first?lessonsFor(first).filter(meta=>latest.has(meta.subject+':'+meta.id)).map(meta=>lessonNumber(meta)):[];
     resultsPage=ids.length?Math.floor((Math.min(...ids)-1)/25):0;
   }
   if(resultsPage>=pages)resultsPage=0;
@@ -280,7 +290,7 @@ function renderResults(){
     const button=document.createElement('button');button.type='button';
     button.textContent=`${subject[lang]}${subject.course?lang==='ru'?' · '+subject.course+' курс':' · '+subject.course+' нче курс':''} · ${counts.get(subject.key)}`;
     button.onclick=()=>{
-      const ids=lessonsFor(subject).filter(meta=>latest.has(meta.subject+':'+meta.id)).map(meta=>subject.course?lessonNumber(meta):Number(meta.id));
+      const ids=lessonsFor(subject).filter(meta=>latest.has(meta.subject+':'+meta.id)).map(meta=>lessonNumber(meta));
       if(ids.length)resultsPage=Math.floor((Math.min(...ids)-1)/25);
       renderResults();
       const index=subjects.findIndex(item=>item.key===subject.key);
@@ -311,7 +321,7 @@ function renderResults(){
   for(let number=resultsPage*25+1;number<=Math.min((resultsPage+1)*25,max);number++){
     const row=document.createElement('tr'),label=document.createElement('th');label.scope='row';label.textContent=String(number).padStart(2,'0');row.append(label);
     subjects.forEach((subject,index)=>{
-      const td=document.createElement('td'),meta=lessonsFor(subject).find(item=>(subject.course?lessonNumber(item):Number(item.id))===number),result=meta?latest.get(meta.subject+':'+meta.id):null;
+      const td=document.createElement('td'),meta=lessonsFor(subject).find(item=>lessonNumber(item)===number),result=meta?latest.get(meta.subject+':'+meta.id):null;
       if(!meta){td.className='unavailable';td.textContent='·'}
       else if(result){td.className='done';td.textContent=result.score+'/'+result.total;td.title=(result.submittedAt||'').slice(0,10)}
       else{td.className='pending';td.textContent='—'}
