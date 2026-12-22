@@ -103,7 +103,7 @@ html,body{max-width:100%;overflow-x:hidden}
     <blockquote id="hadithText">«Кто идёт путём поиска знания, тому Аллах облегчит путь к Раю».</blockquote>
     <a id="hadithSource" href="https://sunnah.com/muslim:2699a" target="_blank" rel="noopener noreferrer">Сахих Муслим, 2699a</a>
   </div>
-  <button class="results-door" id="myResultsButton" type="button"><span class="door-icon" aria-hidden="true">✦</span><span class="door-copy"><strong id="resultsDoorTitle">Мои результаты</strong><small id="resultsDoorHint">Последние баллы по каждому уроку</small></span><span class="door-arrow" aria-hidden="true">›</span></button>
+  <button class="results-door" id="myResultsButton" type="button"><span class="door-icon" aria-hidden="true">✦</span><span class="door-copy"><strong id="resultsDoorTitle">Мои результаты</strong><small id="resultsDoorHint">Лучшие баллы по каждому уроку</small></span><span class="door-arrow" aria-hidden="true">›</span></button>
   <div class="subject-grid" id="subjectList"></div>
 </section>
 <section class="panel results-panel" id="resultsPanel" hidden>
@@ -111,7 +111,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <div class="identity-card"><p class="identity-greeting" id="resultsGreeting"></p><p class="identity-group" id="resultsGroup"></p><p class="identity-code" id="resultsCode"></p></div>
   <p class="kicker" id="resultsKicker">Ваш путь в знаниях</p>
   <h2 id="resultsTitle">Мои результаты</h2>
-  <p class="muted" id="resultsLead">Предметы сверху. В строках тафсира указаны названия сур и последние баллы.</p>
+  <p class="muted" id="resultsLead">Предметы сверху. В строках тафсира указаны названия сур и лучшие баллы.</p>
   <div class="results-intro"><strong id="resultsMotivation"></strong><span class="results-count" id="resultsCount" hidden></span></div>
   <p class="muted" id="resultsBusy" hidden>Загружаем результаты…</p>
   <p class="error" id="resultsError" role="alert"></p>
@@ -141,16 +141,16 @@ ru:{brand:'Единый реестр тестов',eyebrow:'Единое про�
 tt:{brand:'Бердәм тестлар реестры',eyebrow:'Уку өчен уртак мохит',heroTitle:'Бердәм тестлар реестры',heroLead:'Фәннәрегез, дәресләрегез һәм нәтиҗәләрегез бер урында тупланган. Керү өчен шәхси код кирәк.',landingKicker:'Шәхси уку кабинеты',landingTitle:'Барлык фәннәр бер урында',landingLead:'Фәнне сайлагыз, дәресне ачыгыз һәм тестны үтегез. Нәтиҗә журналда саклана.',landingHint:'Бер шәхси код сезнең кабинетны ача.',startButton:'Реестрга керү',backLanding:'← Баш биткә',entryKicker:'Шәхси керү',entryTitle:'Код белән керү',entryLead:'Дүрт цифрлы шәхси кодны кертегез.',codeLabel:'Шәхси код',entryButton:'Кабинетка керү',backGroups:'← Башка код',subjectKicker:'Шәхси кабинет',subjectTitle:'Остаз кабинеты',subjectLead:'Фәнне сайлагыз. Барлык фәннәр ачык; әзер тестлар аерым күрсәтелгән.',readySubject:'Тест әзер',waitingSubject:'Тестлар әзерләнә',emptySubject:'Бу фәннең тестлары әзер булгач монда күренәчәк.',lessonSectionKicker:'Дәресләр һәм тестлар',backLesson:'← Фәннәргә',lessonKicker:'1 нче дәрес',lessonLead:'Ун сорауга җавап бирегез. Тестны кабат үтәргә мөмкин.',openTest:'Тестны ачу',backSubject:'← Дәресләргә',testKicker:'Фикһ · 1 нче дәрес',submitTest:'Нәтиҗәне күрсәтергә',resultKicker:'Тест тәмамланды',resultLead:'Эшегез укытучы журналына теркәлде.',repeatTest:'Кабат үтү',footer:'Нәтиҗәләр укытучы журналында саклана.',resultScore:(score,total)=>`${score} / ${total} дөрес`,invalid:'Кодны тикшерегез һәм кабат кертегез.',missing:'Барлык сорауларга җавап бирегез.',saving:'Нәтиҗә җибәрелә…',retrySend:'Кабат җибәрергә',sendFailed:'Эшегез журналга теркәлмәде. Кабат җибәрергә кирәк.',last:'Соңгысы',best:'Иң яхшысы',loadError:'Тестны ачып булмады. Кабатлап карагыз.'}};
 Object.assign(words.ru,{
   hadithKicker:'Хадис Пророка ﷺ',hadithTitle:'Путь знания — путь к Раю',hadithText:'«Кто идёт путём поиска знания, тому Аллах облегчит путь к Раю».',hadithSource:'Сахих Муслим, 2699a',
-  resultsDoorTitle:'Мои результаты',resultsDoorHint:'Последние баллы по каждому уроку',backResults:'← К предметам',resultsBadge:'Личный кабинет',
-  resultsKicker:'Ваш путь в знаниях',resultsTitle:'Мои результаты',resultsLead:'Предметы сверху. В строках тафсира указаны названия сур и последние баллы.',
+  resultsDoorTitle:'Мои результаты',resultsDoorHint:'Лучшие баллы по каждому уроку',backResults:'← К предметам',resultsBadge:'Личный кабинет',
+  resultsKicker:'Ваш путь в знаниях',resultsTitle:'Мои результаты',resultsLead:'Предметы сверху. В строках тафсира указаны названия сур и лучшие баллы.',
   resultsBusy:'Загружаем результаты…',resultsZero:'Пока нет отправленных тестов. Начните с первого урока — результаты появятся здесь.',
   resultsCount:(done,total)=>`Пройдено тестов: ${done} из ${total}`,lessonAxis:'Урок',
   resultsMessages:['Машаллах! Вы прошли уже много тестов! Продолжайте в том же темпе!','Альхамдулиллях, вы прошли несколько тестов! Каждый новый тест укрепляет знания. Продолжайте!','Машаллах, первые результаты уже видны! Это хорошее начало. Впереди вас ждут новые успехи!']
 });
 Object.assign(words.tt,{
   hadithKicker:'Пәйгамбәребез ﷺ хәдисе',hadithTitle:'Белем юлы — җәннәт юлы',hadithText:'«Кем гыйлем эзләп юлга чыкса, Аллаһ аңа җәннәткә илтүче юлны җиңеләйтер».',hadithSource:'Сәхих Мөслим, 2699a',
-  resultsDoorTitle:'Минем нәтиҗәләрем',resultsDoorHint:'Һәр дәреснең соңгы баллары',backResults:'← Фәннәргә кайту',resultsBadge:'Шәхси кабинет',
-  resultsKicker:'Белем юлындагы уңышларыгыз',resultsTitle:'Минем нәтиҗәләрем',resultsLead:'Өстә — фәннәр. Тәфсир баганасында сүрә исемнәре һәм соңгы баллар күрсәтелә.',
+  resultsDoorTitle:'Минем нәтиҗәләрем',resultsDoorHint:'Һәр дәреснең иң яхшы баллары',backResults:'← Фәннәргә кайту',resultsBadge:'Шәхси кабинет',
+  resultsKicker:'Белем юлындагы уңышларыгыз',resultsTitle:'Минем нәтиҗәләрем',resultsLead:'Өстә — фәннәр. Тәфсир баганасында сүрә исемнәре һәм иң яхшы баллар күрсәтелә.',
   resultsBusy:'Нәтиҗәләр йөкләнә…',resultsZero:'Әлегә үтелгән тестлар юк. Беренче дәрестән башлагыз — нәтиҗәләрегез монда күренәчәк.',
   resultsCount:(done,total)=>`Үтелгән тестлар: ${done} / ${total}`,lessonAxis:'Дәрес',
   resultsMessages:['Мәә шәә Аллах! Бик күп тестлар үткәнсез! Шул рәвешле дәвам итегез!','Әлхәмдүлилләһ, сез инде берничә тест үткәнсез! Һәр яңа тест белемегезне ныгыта. Шулай дәвам итегез!','Мәә шәә Аллах, беренче нәтиҗәләрегез инде күренә! Бу — яхшы башлангыч. Сезне алда матур нәтиҗәләр көтә!']
