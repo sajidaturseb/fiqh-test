@@ -180,7 +180,7 @@ function lessonsFor(subject){
     : rows;
 }
 function lessonNumber(meta){
-  if(meta.subject==='tafsir29'&&!onlyMulkTafsir())return tafsir29Position.get(Number(meta.id))||Number(meta.number||meta.id);
+if(meta.subject==='tafsir30'){const id=Number(meta.id);return id===38?24:id>=24&&id<=37?id+1:id;}if(meta.subject==='tafsir29'&&!onlyMulkTafsir())return tafsir29Position.get(Number(meta.id))||Number(meta.number||meta.id);
   return meta.subject==='fiqh'&&Number(meta.course)===2?meta.id-25:Number(meta.number||meta.id);
 }
 function subjectHeading(subject){if(subject.course)return lang==='ru'?`${subject.ru} — ${courseWordsRu[subject.course]} курс`:`${subject.tt} — ${subject.course} нче курс`;if(subject.key==='tafsir29'&&onlyMulkTafsir())return lang==='ru'?'Тесты по суре «Мульк»':'«Мүлк» сүрәсе буенча тестлар';return lang==='ru'?subjectTitlesRu[subject.key]:subjectTitlesTt[subject.key]||'Тестлар: '+subject.tt}
